@@ -3,7 +3,7 @@ pub use claims::*;
 
 use anchor_lang::prelude::*;
 
-pub const LEDGER: Pubkey = pubkey!("FRz2ek3wDxzvrGqRtbDRZnazhyifvyN7c6k5hXCxv6rm");
+pub const LEDGER: Pubkey = pubkey!("AFZvo3ndnbKtSyCmP9j7XkYpCNwhjKk2ykSeNL1Q6Uv");
 const LOADER: Pubkey = pubkey!("BPFLoaderUpgradeab1e11111111111111111111111");
 const DLP: Pubkey = pubkey!("DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh");
 
@@ -15,7 +15,7 @@ pub const LATE_SECONDS: i64 =
     if cfg!(feature = "devnet-pilot") { 120 } else if cfg!(feature = "local-short-window") { 35 } else { 3600 };
 pub const SEED_MODE_FALLBACK: u8 = 1;
 
-declare_id!("D3N5zExjAmBcWxjsLM54Azafhm2CR1vYjbKMTAUoRiLV");
+declare_id!("DxysPVgK223E1L4UA75DxtLmJ2MHMLDsMnTkAsib4yB9");
 
 #[program]
 pub mod botanika_distributor {

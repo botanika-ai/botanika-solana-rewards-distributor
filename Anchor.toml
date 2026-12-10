@@ -7,10 +7,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-botanika_distributor = "D3N5zExjAmBcWxjsLM54Azafhm2CR1vYjbKMTAUoRiLV"
+botanika_distributor = "DxysPVgK223E1L4UA75DxtLmJ2MHMLDsMnTkAsib4yB9"
 
 [programs.devnet]
-botanika_distributor = "D3N5zExjAmBcWxjsLM54Azafhm2CR1vYjbKMTAUoRiLV"
+botanika_distributor = "DxysPVgK223E1L4UA75DxtLmJ2MHMLDsMnTkAsib4yB9"
 
 [provider]
 cluster = "devnet"

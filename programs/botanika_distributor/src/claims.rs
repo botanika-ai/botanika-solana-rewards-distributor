@@ -37,8 +37,9 @@ pub const TOKEN_PROGRAM_ID: Pubkey = pubkey!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9S
 /// Associated Token Account program.
 pub const ATA_PROGRAM_ID: Pubkey = pubkey!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 pub const REWARD_DECIMALS: u8 = 9;
-/// Smallest claim delta / withdrawal (the remainder of a position may be smaller).
-pub const MIN_CLAIM_AMOUNT: u64 = 100 * 1_000_000_000;
+/// Smallest claim delta / withdrawal (the remainder of a position may be smaller): 100 tokens; 0.001 token in the
+/// `low-min-claim` build, which exists for the hosted staging deployment only.
+pub const MIN_CLAIM_AMOUNT: u64 = if cfg!(feature = "low-min-claim") { 1_000_000 } else { 100 * 1_000_000_000 };
 pub const MAX_PROOF_STEPS: usize = 16;
 /// Lock period applied by `finalize_claim`: 60 days; 75 s in the hosted devnet pilot, 35 s in the isolated local E2E binary.
 pub const LOCK_SECONDS: i64 =
