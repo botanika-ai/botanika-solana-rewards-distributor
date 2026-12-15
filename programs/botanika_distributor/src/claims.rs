@@ -41,9 +41,17 @@ pub const REWARD_DECIMALS: u8 = 9;
 /// `low-min-claim` build, which exists for the hosted staging deployment only.
 pub const MIN_CLAIM_AMOUNT: u64 = if cfg!(feature = "low-min-claim") { 1_000_000 } else { 100 * 1_000_000_000 };
 pub const MAX_PROOF_STEPS: usize = 16;
-/// Lock period applied by `finalize_claim`: 60 days; 75 s in the hosted devnet pilot, 35 s in the isolated local E2E binary.
-pub const LOCK_SECONDS: i64 =
-    if cfg!(feature = "devnet-pilot") { 75 } else if cfg!(feature = "local-short-lock") { 35 } else { 60 * 86_400 };
+/// Lock period of this build: 60 days; 300 s on the hosted staging build (`staging-short-lock`), 75 s in the hosted devnet
+/// pilot, 35 s in the isolated local E2E binary.
+pub const LOCK_SECONDS: i64 = if cfg!(feature = "devnet-pilot") {
+    75
+} else if cfg!(feature = "local-short-lock") {
+    35
+} else if cfg!(feature = "staging-short-lock") {
+    300
+} else {
+    60 * 86_400
+};
 
 pub const KIND_WALLET: u8 = 0;
 pub const KIND_CUSTODIAL: u8 = 1;
@@ -534,7 +542,10 @@ pub fn finalize_claim_handler(ctx: Context<FinalizeClaim>, args: FinalizeClaimAr
     require!(total_claimed <= a.distributor.total_committed, ClaimError::ExceedsCommitted);
     let next_position_id = a.user.next_position_id.checked_add(1).ok_or(ClaimError::Overflow)?;
     let now = Clock::get()?.unix_timestamp;
-    let unlock_at = now.checked_add(a.claim_config.lock_seconds).ok_or(ClaimError::Overflow)?;
+    // `ClaimConfig.lock_seconds` is fixed when the config is created; a build with a shorter `LOCK_SECONDS` (staging) must
+    // apply it to a config created by an earlier build, so the build's period caps the stored one.
+    let lock_seconds = a.claim_config.lock_seconds.min(LOCK_SECONDS);
+    let unlock_at = now.checked_add(lock_seconds).ok_or(ClaimError::Overflow)?;
     let beneficiary = match a.user.kind {
         KIND_WALLET => a.user.wallet,
         KIND_CUSTODIAL => a.claim_config.treasury,
